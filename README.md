@@ -1,8 +1,12 @@
 # Website Status Checker
 
+> [فارسی](README_fa.md)
+
 A simple static page that checks whether websites are reachable, right from the browser — no server or backend needed. The site list lives in `sites.json`, and the page re-checks it every 30 seconds.
 
 [![CI](https://github.com/erffanhub-00/Website-Status-Checker/actions/workflows/ci.yml/badge.svg)](https://github.com/erffanhub-00/Website-Status-Checker/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+**Live demo:** https://erffanhub-00.github.io/Website-Status-Checker/
 
 ## Features
 
@@ -12,7 +16,6 @@ A simple static page that checks whether websites are reachable, right from the 
 - A "checking" state for each site and for the overall status — no "all offline" flash on first load
 - `sites.json` validation — invalid entries are skipped and a warning is shown
 - Dark theme, right-to-left layout, fully responsive
-
 
 ## Quickstart
 
@@ -35,7 +38,6 @@ Then open `http://localhost:8000` in your browser.
 
 To publish it online, enable GitHub Pages in the repository settings, on the `main` branch.
 
-
 ## Usage
 
 For each site, the page sends a `HEAD` request with `mode: 'no-cors'`. If the server answers at the network level, the site counts as "reachable" and its response time is recorded; on a timeout or network error it counts as "unreachable".
@@ -54,7 +56,6 @@ Edit `sites.json`. Each entry needs a name and an `http` or `https` URL:
 ```
 
 An entry without a name, with an invalid URL, or with a protocol other than `http`/`https` is skipped, and the number of skipped entries is shown above the list.
-
 
 ## Project structure
 
@@ -83,17 +84,6 @@ python3 -m json.tool sites.json > /dev/null
 node --check assets/js/app.js
 ```
 
-## فارسی | Persian
-
-یک صفحه استاتیک ساده برای بررسی لحظه‌ای در دسترس بودن سایت‌ها، بدون نیاز به سرور یا بک‌اند. لیست سایت‌ها در فایل `sites.json` نگه داشته می‌شود و صفحه هر ۳۰ ثانیه آن‌ها را بررسی می‌کند.
-
-- بررسی با متد `HEAD` و تایم‌اوت ۳ ثانیه؛ زمان پاسخ به میلی‌ثانیه با رنگ‌بندی
-- بروزرسانی خودکار هر ۳۰ ثانیه + دکمه بروزرسانی دستی؛ حالت «در حال بررسی» بدون فلش «همه آفلاین» در لود اول
-- اعتبارسنجی `sites.json` — ورودی‌های نامعتبر نادیده گرفته می‌شوند و هشدارشان نمایش داده می‌شود
-- تم دارک، راست‌چین و کاملاً واکنش‌گرا
-- محدودیت صادقانه: صفحه استاتیک نمی‌تواند کد وضعیت واقعی HTTP سایت دیگر را بخواند، چون پاسخ `no-cors` مبهم است — سایتی که 404 یا 500 برمی‌گرداند ولی سرورش بالا است، اینجا «در دسترس» دیده می‌شود
-- اجرا فقط با یک سرور HTTP (مثل `python3 -m http.server 8000`)؛ برای انتشار آنلاین GitHub Pages را روی شاخه `main` فعال کنید
-
 ## License
 
 MIT — see [LICENSE](LICENSE).
@@ -101,6 +91,7 @@ MIT — see [LICENSE](LICENSE).
 ---
 
 ## Me
+
 [![Telegram](https://img.shields.io/badge/Telegram-erffan__hub-blue?style=for-the-badge&logo=telegram)](https://t.me/erffan_hub)
 [![Twitter](https://img.shields.io/badge/Twitter-@Erffanhub__00-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/Erffanhub_00)
 [![Gist](https://img.shields.io/badge/Gist-Profile-000000?style=for-the-badge&logo=github)](https://gist.github.com/erffanhub-00)
