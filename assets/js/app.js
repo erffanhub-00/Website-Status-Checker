@@ -275,11 +275,21 @@
         document.getElementById('lastUpdate').textContent = 'آخرین بروزرسانی: ' + timeString;
     }
 
-    document.addEventListener('DOMContentLoaded', function () {
-        document.getElementById('refreshBtn').addEventListener('click', refreshAll);
-        loadSites();
-        setInterval(function () {
-            if (!isChecking) checkAllSites();
-        }, CHECK_INTERVAL);
-    });
+    if (typeof module !== 'undefined' && module.exports) {
+        module.exports = {
+            hostnameOf: hostnameOf,
+            stateLabel: stateLabel,
+            validateSites: validateSites
+        };
+    }
+
+    if (typeof document !== 'undefined') {
+        document.addEventListener('DOMContentLoaded', function () {
+            document.getElementById('refreshBtn').addEventListener('click', refreshAll);
+            loadSites();
+            setInterval(function () {
+                if (!isChecking) checkAllSites();
+            }, CHECK_INTERVAL);
+        });
+    }
 })();

@@ -68,20 +68,23 @@ Website-Status-Checker/
 │   │   └── style.css   # Styles
 │   └── js/
 │       └── app.js      # Status-check logic
+├── tests/
+│   └── app.test.js     # Node tests for validation and state labels
 ├── .github/
 │   └── workflows/
-│       └── ci.yml      # CI: validate sites.json, check JS syntax
+│       └── ci.yml      # CI: validate sites.json, check JS syntax, run tests
 ├── LICENSE
 └── README.md
 ```
 
 ## Development
 
-The CI workflow (`.github/workflows/ci.yml`) runs on every push and pull request to `main`. It validates `sites.json` and checks the JavaScript syntax. You can run the same checks locally:
+The CI workflow (`.github/workflows/ci.yml`) runs on every push and pull request to `main`. It validates `sites.json`, checks the JavaScript syntax and runs the Node tests. You can run the same checks locally:
 
 ```bash
 python3 -m json.tool sites.json > /dev/null
 node --check assets/js/app.js
+node --test tests/*.test.js
 ```
 
 ## License
@@ -91,7 +94,6 @@ MIT — see [LICENSE](LICENSE).
 ---
 
 ## Me
-
 [![Telegram](https://img.shields.io/badge/Telegram-erffan__hub-blue?style=for-the-badge&logo=telegram)](https://t.me/erffan_hub)
 [![Twitter](https://img.shields.io/badge/Twitter-@Erffanhub__00-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/Erffanhub_00)
 [![Gist](https://img.shields.io/badge/Gist-Profile-000000?style=for-the-badge&logo=github)](https://gist.github.com/erffanhub-00)

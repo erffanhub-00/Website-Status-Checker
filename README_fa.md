@@ -68,20 +68,23 @@ Website-Status-Checker/
 │   │   └── style.css   # استایل‌ها
 │   └── js/
 │       └── app.js      # منطق بررسی وضعیت
+├── tests/
+│   └── app.test.js     # تست‌های Node برای اعتبارسنجی و برچسب وضعیت
 ├── .github/
 │   └── workflows/
-│       └── ci.yml      # CI: اعتبارسنجی sites.json، بررسی سینتکس JS
+│       └── ci.yml      # CI: اعتبارسنجی sites.json، بررسی سینتکس JS و اجرای تست‌ها
 ├── LICENSE
 └── README.md
 ```
 
 ## توسعه
 
-ورک‌فلوی CI (`.github/workflows/ci.yml`) با هر پوش و پول ریکوئست به `main` اجرا می‌شود. `sites.json` را اعتبارسنجی می‌کند و سینتکس جاوااسکریپت را چک می‌کند. همان چک‌ها را می‌شود محلی اجرا کرد:
+ورک‌فلوی CI (`.github/workflows/ci.yml`) با هر پوش و پول ریکوئست به `main` اجرا می‌شود. `sites.json` را اعتبارسنجی می‌کند، سینتکس جاوااسکریپت را چک می‌کند و تست‌های Node را اجرا می‌کند. همان چک‌ها را می‌شود محلی اجرا کرد:
 
 ```bash
 python3 -m json.tool sites.json > /dev/null
 node --check assets/js/app.js
+node --test tests/*.test.js
 ```
 
 ## لایسنس
@@ -91,7 +94,6 @@ MIT — فایل [LICENSE](LICENSE) را ببینید.
 ---
 
 ## Me
-
 [![Telegram](https://img.shields.io/badge/Telegram-erffan__hub-blue?style=for-the-badge&logo=telegram)](https://t.me/erffan_hub)
 [![Twitter](https://img.shields.io/badge/Twitter-@Erffanhub__00-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/Erffanhub_00)
 [![Gist](https://img.shields.io/badge/Gist-Profile-000000?style=for-the-badge&logo=github)](https://gist.github.com/erffanhub-00)
